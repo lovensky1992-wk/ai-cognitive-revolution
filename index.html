@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>认知革命：AI 时代的四个预言</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+<style>
+:root{--c-bg:#1c1c1c;--c-bg-alt:#242422;--c-bg-light:#f5d200;--c-bg-light-alt:#f0cc00;--c-fg:#f5d200;--c-fg-2:rgba(245,210,0,.58);--c-fg-3:rgba(245,210,0,.32);--c-fg-light:#1c1c1c;--c-fg-light-2:rgba(28,28,28,.62);--c-fg-light-3:rgba(28,28,28,.35);--c-accent:#f5d200;--c-border:#2e2e2c;--c-border-light:rgba(28,28,28,.18);--f-display:"Barlow","Noto Sans SC",sans-serif;--f-heading:"Barlow","Noto Sans SC",sans-serif;--f-body:"Barlow","Noto Sans SC",system-ui,sans-serif;--f-mono:"IBM Plex Mono",monospace;--sz-display:12vw;--sz-h1:7.5vw;--sz-h2:4.8vw;--sz-h3:2.8vw;--sz-lead:1.6vw;--sz-body:1.15vw;--sz-caption:0.85vw;--sz-label:0.72vw;--pad-x:5vw;--pad-y:5vh;--gap-lg:3.5vh;--gap-md:2vh;--gap-sm:1vh;--ease-slide:cubic-bezier(.77,0,.175,1);--dur-slide:.75s;--ease-enter:cubic-bezier(.16,1,.3,1);--dur-enter:.5s}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--c-bg);-webkit-font-smoothing:antialiased}
+#deck{position:relative;height:100vh;overflow:hidden}
+.slide{width:100vw;height:100vh;position:relative;padding:var(--pad-y) var(--pad-x);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+.slide:not(.is-active){display:none !important}
+.slide-body{min-height:0}
+.slide.dark{background:var(--c-bg);color:var(--c-fg)}
+.slide.light{background:var(--c-bg-light);color:var(--c-fg-light)}
+[data-anim]{opacity:0}
+.slide.is-active [data-anim]{animation-duration:var(--dur-enter);animation-timing-function:var(--ease-enter);animation-fill-mode:forwards}
+.slide.is-active [data-anim="fade-up"]{animation-name:kFU}
+.slide.is-active [data-anim="fade-in"]{animation-name:kFI}
+.slide.is-active [data-anim="scale-in"]{animation-name:kSI}
+[data-delay="0"]{animation-delay:0s}[data-delay="1"]{animation-delay:.08s}[data-delay="2"]{animation-delay:.18s}[data-delay="3"]{animation-delay:.3s}[data-delay="4"]{animation-delay:.44s}[data-delay="5"]{animation-delay:.6s}
+@keyframes kFU{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes kFI{from{opacity:0}to{opacity:1}}
+@keyframes kSI{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+
+.display{font-size:var(--sz-display);font-weight:900;line-height:.9;letter-spacing:-.02em;text-transform:uppercase;font-family:var(--f-display)}
+.h1{font-size:var(--sz-h1);font-weight:900;line-height:.92;letter-spacing:-.02em;text-transform:uppercase;font-family:var(--f-heading)}
+.h2{font-size:var(--sz-h2);font-weight:900;line-height:.95;letter-spacing:-.01em;text-transform:uppercase;font-family:var(--f-heading)}
+.h3{font-size:var(--sz-h3);font-weight:700;line-height:1.1;text-transform:uppercase;font-family:var(--f-heading)}
+.lead{font-size:var(--sz-lead);font-weight:500;line-height:1.45;font-family:var(--f-body)}
+.body{font-size:var(--sz-body);font-weight:400;line-height:1.6;font-family:var(--f-body)}
+.caption{font-size:var(--sz-caption);font-weight:400;line-height:1.5;font-family:var(--f-body)}
+.label{font-size:var(--sz-label);font-weight:500;letter-spacing:.06em;font-family:var(--f-mono)}
+.muted{color:var(--c-fg-2)}.light .muted{color:var(--c-fg-light-2)}
+.accent{color:var(--c-accent)}.light .accent{color:var(--c-fg-light)}
+.bullet-list{list-style:none;display:flex;flex-direction:column;gap:var(--gap-sm);font-family:var(--f-body);font-size:var(--sz-body);font-weight:400;line-height:1.5;padding-left:1em}
+.bullet-list li::before{content:"\2014";margin-left:-1em;margin-right:.5em;color:var(--c-accent)}
+.light .bullet-list li::before{color:var(--c-fg-light)}
+.slide-chrome,.slide-foot{display:flex;justify-content:space-between;align-items:center}
+.slide-chrome{padding-bottom:var(--gap-sm);border-bottom:1px solid var(--c-border);margin-bottom:var(--gap-md)}
+.slide-foot{padding-top:var(--gap-sm);border-top:1px solid var(--c-border);margin-top:var(--gap-md)}
+.light .slide-chrome,.light .slide-foot{border-color:var(--c-border-light)}
+.slide--cover .slide-chrome,.slide--cover .slide-foot,.slide--chapter .slide-chrome,.slide--chapter .slide-foot,.slide--quote .slide-chrome,.slide--quote .slide-foot,.slide--statement .slide-chrome,.slide--statement .slide-foot,.slide--end .slide-chrome,.slide--end .slide-foot{display:none}
+.slide--cover{display:flex;flex-direction:column;justify-content:space-between;padding:0;position:relative}
+.cover-img-area{position:absolute;inset:0;background:var(--c-bg-alt);display:flex;align-items:center;justify-content:center}
+.cover-type{position:relative;z-index:1;padding:var(--pad-y) var(--pad-x) 0;flex:1;display:flex;flex-direction:column;gap:2vh}
+.cover-meta{position:relative;z-index:1;padding:var(--gap-md) var(--pad-x) var(--pad-y);display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid rgba(245,210,0,.25)}
+.cover-meta-col{font-family:var(--f-mono);font-size:var(--sz-caption);font-weight:400;line-height:1.6;color:var(--c-fg-2)}
+.cover-meta-col:last-child{text-align:right}
+.slide--chapter{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(var(--pad-y)*1.5)}
+.chapter-num{font-family:var(--f-mono);font-size:var(--sz-label);letter-spacing:.22em;text-transform:uppercase;color:var(--c-fg-2);margin-bottom:var(--gap-lg)}
+.light .chapter-num{color:var(--c-fg-light-2)}
+.slide--statement{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(var(--pad-y)*1.5)}
+.slide--split .slide-body{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--pad-x)*.8);align-items:center}
+.slide--split .slide-body > div:not(.split-text){align-self:stretch;min-height:0;overflow:hidden}
+.split-text{display:flex;flex-direction:column;gap:var(--gap-md)}
+.slide--compare .slide-body{display:grid;grid-template-columns:1fr 1fr;height:100%}
+.compare-panel{display:flex;flex-direction:column;gap:var(--gap-md);padding:var(--gap-md) 0}
+.compare-panel.left{padding-right:calc(var(--pad-x)*.55);border-right:2px solid var(--c-fg-light)}
+.compare-panel.right{padding-left:calc(var(--pad-x)*.55)}
+.dark .compare-panel.left{border-right-color:var(--c-fg-3)}
+.compare-label{font-family:var(--f-mono);font-size:var(--sz-label);letter-spacing:.16em;text-transform:uppercase;padding-bottom:var(--gap-sm);border-bottom:1px solid var(--c-border-light)}
+.dark .compare-label{border-bottom-color:var(--c-border)}
+.compare-label.after{color:var(--c-accent)}.light .compare-label.after{color:var(--c-fg-light);font-weight:700}
+.slide--quote{display:flex;flex-direction:column;justify-content:center;padding:var(--pad-y) var(--pad-x)}
+.quote-text{font-family:var(--f-heading);font-size:3.8vw;font-weight:900;line-height:1.05;letter-spacing:-.02em;text-transform:uppercase;max-width:82%;margin-bottom:var(--gap-lg)}
+.slide--chart .slide-body{display:flex;flex-direction:column;gap:var(--gap-md);min-height:0}
+.chart-header{display:flex;justify-content:space-between;align-items:baseline;flex-shrink:0}
+.chart-wrapper{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.chart-wrapper svg{width:100%;max-height:55vh}
+.chart-source{flex-shrink:0;font-family:var(--f-mono);font-size:var(--sz-caption);color:var(--c-fg-3);letter-spacing:.06em;margin-top:var(--gap-sm)}
+.slide--end{display:flex;flex-direction:column;justify-content:space-between}
+.cover-footer{display:grid;grid-template-columns:1fr 1fr 1fr;padding-top:var(--gap-md);border-top:1px solid var(--c-border-light);margin-top:auto}
+.cover-footer-col{font-family:var(--f-mono);font-size:var(--sz-caption);font-weight:400;line-height:1.5}
+.cover-footer-col:last-child{text-align:right}
+.img-placeholder{background:var(--c-bg-alt);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1vh;font-family:var(--f-mono);font-size:var(--sz-label);letter-spacing:.1em;color:var(--c-fg-3);width:100%;flex:1;min-height:30vh}
+.light .img-placeholder{background:var(--c-bg-light-alt);color:var(--c-fg-light-3);border:1px solid var(--c-border-light)}
+.emoji-big{font-size:7vw;line-height:1}
+.compare-img-block{background:var(--c-bg-alt);display:flex;align-items:center;justify-content:center;min-height:18vh;font-size:5vw}
+.light .compare-img-block{background:var(--c-bg-light-alt);border:1px solid var(--c-border-light)}
+.real-img{width:100%;height:100%;object-fit:cover}
+.cz{position:absolute;bottom:0;right:0;width:18%;height:20%;pointer-events:none;z-index:0}
+</style>
+<link rel="stylesheet" href="runtime-ui.css"/>
+</head>
+<body>
+
+<div id="deck">
+
+<!-- S1 COVER dark -->
+<section class="slide dark slide--cover">
+<div class="cover-img-area" data-anim="fade-in" data-delay="0">
+<svg viewBox="0 0 1920 1080" style="width:100%;height:100%;position:absolute;inset:0;opacity:.12"><defs><radialGradient id="g1" cx="30%" cy="60%" r="50%"><stop offset="0%" stop-color="#f5d200" stop-opacity=".3"/><stop offset="100%" stop-color="#1c1c1c" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="#1c1c1c"/><circle cx="580" cy="650" r="480" fill="url(#g1)"/><circle cx="400" cy="500" r="4" fill="#f5d200" opacity=".5"/><circle cx="600" cy="350" r="3" fill="#f5d200" opacity=".4"/><circle cx="800" cy="600" r="5" fill="#f5d200" opacity=".5"/><circle cx="550" cy="700" r="3" fill="#f5d200" opacity=".3"/><circle cx="700" cy="450" r="3" fill="#f5d200" opacity=".4"/><circle cx="350" cy="650" r="4" fill="#f5d200" opacity=".5"/><line x1="400" y1="500" x2="600" y2="350" stroke="#f5d200" stroke-width=".5" opacity=".2"/><line x1="600" y1="350" x2="800" y2="600" stroke="#f5d200" stroke-width=".5" opacity=".2"/><line x1="800" y1="600" x2="550" y2="700" stroke="#f5d200" stroke-width=".5" opacity=".15"/><line x1="550" y1="700" x2="350" y2="650" stroke="#f5d200" stroke-width=".5" opacity=".15"/><line x1="350" y1="650" x2="400" y2="500" stroke="#f5d200" stroke-width=".5" opacity=".2"/></svg>
+</div>
+<div class="cover-type" style="justify-content:center;padding-top:0">
+<h1 class="display" style="color:var(--c-fg);font-size:9vw;line-height:.92" data-anim="fade-up" data-delay="1">认知革命</h1>
+<p class="h3" style="color:var(--c-fg-2);text-transform:none;font-weight:500;max-width:70%" data-anim="fade-up" data-delay="2">AI 时代的四个预言</p>
+</div>
+<div class="cover-meta" data-anim="fade-in" data-delay="3">
+<div class="cover-meta-col">来自 Sequoia AI Ascent 2026<br/>最震撼的 11 分钟</div>
+<div class="cover-meta-col" style="text-align:center">Konstantin Buhler(康斯坦丁·布勒)</div>
+<div class="cover-meta-col">Sequoia Capital 红杉资本</div>
+</div><div class="cz"></div>
+</section>
+
+<!-- S2 COMPARE light -->
+<section class="slide light slide--compare">
+<div class="slide-chrome"><span class="label" style="color:var(--c-fg-light-2)" data-anim="fade-in" data-delay="0">框架建立</span><span class="label" style="color:var(--c-fg-light-2)" data-anim="fade-in" data-delay="0">02 / 16</span></div>
+<div class="slide-body" style="position:relative">
+<div style="grid-column:1/-1;margin-bottom:2vh" data-anim="fade-up" data-delay="0"><h2 class="h2" style="color:var(--c-fg-light);font-size:5vw">人类只做两种工作</h2></div>
+<div class="compare-panel left" data-anim="fade-up" data-delay="1">
+<div class="compare-label" style="color:var(--c-fg-light-2)">体力工作</div>
+<div style="overflow:hidden;border-radius:2px;min-height:18vh;max-height:26vh"><img src="images/p2-physical-work.webp" style="width:100%;height:100%;object-fit:cover" alt="体力工作演变"/></div>
+<h3 class="h3" style="color:var(--c-fg-light)">功 = 力 × 距离</h3>
+<p class="lead" style="color:var(--c-fg-light-2);text-transform:none;font-weight:400">马驮包裹 → 蒸汽机 → 火箭</p>
+</div>
+<div class="compare-panel right" data-anim="fade-up" data-delay="2">
+<div class="compare-label after" style="font-weight:700;color:var(--c-fg-light)">认知工作</div>
+<div style="overflow:hidden;border-radius:2px;min-height:18vh;max-height:26vh"><img src="images/p2-cognitive-work.webp" style="width:100%;height:100%;object-fit:cover" alt="认知工作演变"/></div>
+<h3 class="h3" style="color:var(--c-fg-light)">意识思考</h3>
+<p class="lead" style="color:var(--c-fg-light-2);text-transform:none;font-weight:400">毕达哥拉斯 → AlphaFold<br/><span style="font-size:.8em;opacity:.7">(AI 解决蛋白质折叠问题)</span></p>
+</div>
+</div>
+<div class="slide-foot"><span class="label" style="color:var(--c-fg-light-2);font-size:var(--sz-body);font-weight:500;letter-spacing:0;font-family:var(--f-body)">这两种工作，将走上完全相同的革命路径。</span><span class="label" style="color:var(--c-fg-light-2)">02 / 16</span></div><div class="cz"></div>
+</section>
+
+<!-- S3 CHART dark - Industrial Revolution -->
+<section class="slide dark slide--chart">
+<div class="slide-chrome"><span class="label muted" data-anim="fade-in" data-delay="0">工业革命</span><span class="label muted" data-anim="fade-in" data-delay="0">03 / 16</span></div>
+<div class="slide-body">
+<div class="chart-header"><h2 class="h2" style="color:var(--c-fg)" data-anim="fade-up" data-delay="0">体力工作的去人化</h2><span class="caption muted" style="font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.08em" data-anim="fade-in" data-delay="1">1700 → 2026</span></div>
+<div class="chart-wrapper" data-anim="fade-up" data-delay="2">
+<svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMid meet">
+<line x1="60" y1="20" x2="60" y2="300" stroke="rgba(245,210,0,0.15)" stroke-width="1"/>
+<line x1="60" y1="300" x2="770" y2="300" stroke="rgba(245,210,0,0.15)" stroke-width="1"/>
+<text x="50" y="25" fill="rgba(245,210,0,0.4)" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">100%</text>
+<text x="50" y="165" fill="rgba(245,210,0,0.4)" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">50%</text>
+<text x="50" y="303" fill="rgba(245,210,0,0.4)" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">0%</text>
+<text x="80" y="320" fill="rgba(245,210,0,0.4)" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">1700</text>
+<text x="250" y="320" fill="rgba(245,210,0,0.4)" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">1800</text>
+<text x="430" y="320" fill="rgba(245,210,0,0.4)" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">1900</text>
+<text x="600" y="320" fill="rgba(245,210,0,0.4)" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">2000</text>
+<text x="750" y="320" fill="rgba(245,210,0,0.4)" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">2026</text>
+<polygon points="80,20 250,20 250,40 430,120 600,260 750,290 750,300 80,300" fill="#2DD4BF" opacity="0.7"/>
+<polygon points="250,40 430,120 600,260 750,290 750,20 430,20 250,20" fill="#22C55E" opacity="0.6"/>
+<text x="140" y="180" fill="#1c1c1c" font-family="Noto Sans SC, sans-serif" font-size="13" font-weight="700">人 / 动物</text>
+<text x="520" y="80" fill="#1c1c1c" font-family="Noto Sans SC, sans-serif" font-size="13" font-weight="700">机器</text>
+<text x="750" y="280" fill="#f5d200" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" text-anchor="end">99%+</text>
+<text x="15" y="160" fill="rgba(245,210,0,0.5)" font-family="Noto Sans SC, sans-serif" font-size="10" transform="rotate(-90, 15, 160)" text-anchor="middle">体力工作占比</text>
+<text x="200" y="345" fill="rgba(245,210,0,0.3)" font-family="Noto Sans SC, sans-serif" font-size="9">水车/风车</text>
+<text x="340" y="345" fill="rgba(245,210,0,0.3)" font-family="Noto Sans SC, sans-serif" font-size="9">蒸汽机</text>
+<text x="500" y="345" fill="rgba(245,210,0,0.3)" font-family="Noto Sans SC, sans-serif" font-size="9">内燃机</text>
+<text x="660" y="345" fill="rgba(245,210,0,0.3)" font-family="Noto Sans SC, sans-serif" font-size="9">电动机</text>
+</svg>
+</div>
+<p class="chart-source" data-anim="fade-in" data-delay="3">"把你带到这里的飞机、这个房间里所有物品的制造、所有的运输......都是机器在做。"</p>
+</div>
+<div class="slide-foot"><span class="label muted">Sequoia AI Ascent 2026</span><span class="label muted">03 / 16</span></div><div class="cz"></div>
+</section>
+
+<!-- S4 CHART dark - Cognitive Revolution -->
+<section class="slide dark slide--chart">
+<div class="slide-chrome"><span class="label muted" data-anim="fade-in" data-delay="0">认知革命</span><span class="label muted" data-anim="fade-in" data-delay="0">04 / 16</span></div>
+<div class="slide-body">
+<div class="chart-header"><h2 class="h2" style="color:var(--c-fg)" data-anim="fade-up" data-delay="0">我们正站在 1800 年</h2><span class="caption muted" style="font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.08em" data-anim="fade-in" data-delay="1">1700 → 2070</span></div>
+<div class="chart-wrapper" data-anim="fade-up" data-delay="2">
+<svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMid meet">
+<line x1="60" y1="20" x2="60" y2="300" stroke="rgba(245,210,0,0.15)" stroke-width="1"/>
+<line x1="60" y1="300" x2="770" y2="300" stroke="rgba(245,210,0,0.15)" stroke-width="1"/>
+<text x="50" y="25" fill="rgba(245,210,0,0.4)" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">100%</text>
+<text x="50" y="165" fill="rgba(245,210,0,0.4)" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">50%</text>
+<text x="50" y="303" fill="rgba(245,210,0,0.4)" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">0%</text>
+<text x="80" y="320" fill="rgba(245,210,0,0.4)" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">1700</text>
+<text x="220" y="320" fill="rgba(245,210,0,0.4)" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">1800</text>
+<text x="370" y="320" fill="rgba(245,210,0,0.4)" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">1900</text>
+<text x="530" y="320" fill="rgba(245,210,0,0.4)" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">2000</text>
+<text x="650" y="320" fill="rgba(245,210,0,0.4)" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">2026</text>
+<text x="750" y="320" fill="#f5d200" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" font-weight="700">2070</text>
+<polygon points="80,20 220,20 370,20 530,25 650,60 750,290 750,300 80,300" fill="#2DD4BF" opacity="0.7"/>
+<polygon points="530,25 650,60 750,290 750,20 650,20 530,20" fill="#4ADE80" opacity="0.6"/>
+<polygon points="370,20 530,25 530,20 370,20" fill="#86EFAC" opacity="0.3"/>
+<text x="200" y="180" fill="#1c1c1c" font-family="Noto Sans SC, sans-serif" font-size="13" font-weight="700">人</text>
+<text x="690" y="80" fill="#1c1c1c" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="700">神经网络</text>
+<line x1="650" y1="20" x2="650" y2="300" stroke="#f5d200" stroke-width="2" stroke-dasharray="4,4"/>
+<text x="650" y="14" fill="#f5d200" font-family="Barlow, Noto Sans SC, sans-serif" font-size="10" font-weight="700" text-anchor="middle">← 我们在这</text>
+<text x="750" y="280" fill="#f5d200" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" text-anchor="end">99.9%</text>
+<text x="15" y="160" fill="rgba(245,210,0,0.5)" font-family="Noto Sans SC, sans-serif" font-size="10" transform="rotate(-90, 15, 160)" text-anchor="middle">认知工作占比</text>
+<text x="170" y="345" fill="rgba(245,210,0,0.3)" font-family="Noto Sans SC, sans-serif" font-size="9">星盘/时钟</text>
+<text x="350" y="345" fill="rgba(245,210,0,0.3)" font-family="Noto Sans SC, sans-serif" font-size="9">电子计算</text>
+<text x="560" y="345" fill="rgba(245,210,0,0.3)" font-family="Noto Sans SC, sans-serif" font-size="9">深度学习</text>
+<text x="710" y="345" fill="rgba(245,210,0,0.3)" font-family="Noto Sans SC, sans-serif" font-size="9">AGI?</text>
+</svg>
+</div>
+<p class="chart-source" data-anim="fade-in" data-delay="3" style="color:var(--c-fg);font-size:var(--sz-lead);font-family:var(--f-heading);font-weight:700;letter-spacing:0">"神经网络是下一个巨浪。"</p>
+</div>
+<div class="slide-foot"><span class="label muted">Sequoia AI Ascent 2026</span><span class="label muted">04 / 16</span></div><div class="cz"></div>
+</section>
+
+<!-- S5 CHAPTER light -->
+<section class="slide light slide--chapter">
+<div class="chapter-num" data-anim="fade-in" data-delay="0">四个预言</div>
+<div style="display:flex;flex-direction:column;justify-content:center;flex:1;gap:var(--gap-md)">
+<h1 class="h1" style="max-width:90%;color:var(--c-fg-light);font-size:9vw" data-anim="fade-up" data-delay="1">四个故事</h1>
+<p class="lead" style="color:var(--c-fg-light-2);text-transform:none;font-weight:400;max-width:60%" data-anim="fade-up" data-delay="2">帮你「感受」这个未来长什么样</p>
+</div>
+<div class="cz"></div>
+</section>
+
+<!-- S6 SPLIT dark - Story 1 top -->
+<section class="slide dark slide--split">
+<div class="slide-chrome"><span class="label muted" data-anim="fade-in" data-delay="0">STORY 01 / 价值重构</span><span class="label muted" data-anim="fade-in" data-delay="0">06 / 16</span></div>
+<div class="slide-body">
+<div class="split-text" data-anim="fade-up" data-delay="1">
+<p class="label" style="color:var(--c-fg-2);letter-spacing:.12em">价值重构</p>
+<h2 class="h2" style="color:var(--c-fg);text-transform:none;font-size:3.5vw;line-height:1.1">1884年，美国用世界上最珍贵的金属为华盛顿纪念碑加冕</h2>
+<p class="lead" style="color:var(--c-fg-2);text-transform:none;font-weight:400">那种金属，在蒂芙尼橱窗里展出。<br/>比黄金还贵。</p>
+<p class="h3" style="color:var(--c-fg);margin-top:var(--gap-md)">那种金属是——<span style="color:var(--c-accent);font-size:1.3em">铝</span></p>
+</div>
+<div data-anim="scale-in" data-delay="2" style="display:flex;flex-direction:column;gap:var(--gap-sm)">
+<div style="flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center;border-radius:2px"><img src="images/p6-monument.webp" alt="华盛顿纪念碑" class="real-img"/></div>
+<p class="caption" style="color:var(--c-fg-3);font-family:var(--f-mono)">Washington Monument · 1884</p>
+</div>
+</div>
+<div class="slide-foot"><span class="label muted">Sequoia AI Ascent 2026</span><span class="label muted">06 / 16</span></div><div class="cz"></div>
+</section>
+
+<!-- S7 COMPARE light - Story 1 bottom -->
+<section class="slide light slide--compare">
+<div class="slide-chrome"><span class="label" style="color:var(--c-fg-light-2)" data-anim="fade-in" data-delay="0">STORY 01 / 价值重构</span><span class="label" style="color:var(--c-fg-light-2)" data-anim="fade-in" data-delay="0">07 / 16</span></div>
+<div class="slide-body">
+<div class="compare-panel left" data-anim="fade-up" data-delay="1">
+<div class="compare-label" style="color:var(--c-fg-light-2)">1884</div>
+<div style="overflow:hidden;border-radius:2px;min-height:18vh;max-height:26vh"><img src="images/p7-aluminum-cap.webp" style="width:100%;height:100%;object-fit:cover" alt="铝制顶帽"/></div>
+<h3 class="h3" style="color:var(--c-fg-light)">铝制顶帽</h3>
+<p class="lead" style="color:var(--c-fg-light-2);text-transform:none;font-weight:400">世界上最珍贵的金属<br/>在蒂芙尼橱窗里展出</p>
+</div>
+<div class="compare-panel right" data-anim="fade-up" data-delay="2">
+<div class="compare-label after" style="font-weight:700">今天</div>
+<div style="overflow:hidden;border-radius:2px;min-height:18vh;max-height:26vh"><img src="images/p7-aluminum-foil.webp" style="width:100%;height:100%;object-fit:cover" alt="铝箔巧克力"/></div>
+<h3 class="h3" style="color:var(--c-fg-light)">铝箔包巧克力</h3>
+<p class="lead" style="color:var(--c-fg-light-2);text-transform:none;font-weight:400">用完即扔进垃圾桶</p>
+</div>
+</div>
+<div class="slide-foot"><span class="label" style="color:var(--c-fg-light-2);font-size:var(--sz-body);font-weight:500;letter-spacing:0;font-family:var(--f-body)">铝 = 智能。电解法 = 大模型为主的人工智能。那些花十年修炼的 PhD 级技能，即将变得像铝箔一样——用完就扔。</span><span class="label" style="color:var(--c-fg-light-2)">07 / 16</span></div><div class="cz"></div>
+</section>
+
+<!-- S8 SPLIT dark - Story 2 top -->
+<section class="slide dark slide--split">
+<div class="slide-chrome"><span class="label muted" data-anim="fade-in" data-delay="0">STORY 02 / 异形设计</span><span class="label muted" data-anim="fade-in" data-delay="0">08 / 16</span></div>
+<div class="slide-body">
+<div class="split-text" data-anim="fade-up" data-delay="1">
+<p class="label" style="color:var(--c-fg-2);letter-spacing:.12em">异形设计</p>
+<h2 class="h2" style="color:var(--c-fg);text-transform:none;font-size:3.5vw;line-height:1.1">人类设计的世界，是为人类大脑优化的</h2>
+<p class="lead" style="color:var(--c-fg-2);text-transform:none;font-weight:400">2006 NASA 卫星天线：<br/>对称、美观、符合直觉</p>
+</div>
+<div data-anim="scale-in" data-delay="2" style="display:flex;flex-direction:column;gap:var(--gap-sm)">
+<div style="overflow:hidden;display:flex;align-items:center;justify-content:center;border-radius:2px;height:100%"><img src="images/p9-antenna-traditional-nowm.webp" style="width:100%;height:100%;object-fit:cover" alt="NASA 传统天线"/></div>
+<p class="caption" style="color:var(--c-fg-3);font-family:var(--f-mono)">NASA ST5 Mission · 2006</p>
+</div>
+</div>
+<div class="slide-foot"><span class="label muted">Sequoia AI Ascent 2026</span><span class="label muted">08 / 16</span></div><div class="cz"></div>
+</section>
+
+<!-- S9 COMPARE light - Story 2 bottom -->
+<section class="slide light slide--compare">
+<div class="slide-chrome"><span class="label" style="color:var(--c-fg-light-2)" data-anim="fade-in" data-delay="0">STORY 02 / 异形设计</span><span class="label" style="color:var(--c-fg-light-2)" data-anim="fade-in" data-delay="0">09 / 16</span></div>
+<div class="slide-body">
+<div class="compare-panel left" data-anim="fade-up" data-delay="1">
+<div class="compare-label" style="color:var(--c-fg-light-2)">人类设计</div>
+<div style="overflow:hidden;border-radius:2px;min-height:20vh;max-height:28vh"><img src="images/p9-antenna-traditional-nowm.webp" style="width:100%;height:100%;object-fit:cover" alt="传统天线"/></div>
+<h3 class="h3" style="color:var(--c-fg-light)">传统天线</h3>
+<p class="lead" style="color:var(--c-fg-light-2);text-transform:none;font-weight:400">对称 · 优美 · 大<br/>为人类直觉优化</p>
+</div>
+<div class="compare-panel right" data-anim="fade-up" data-delay="2">
+<div class="compare-label after" style="font-weight:700">AI 进化算法设计</div>
+<div style="overflow:hidden;border-radius:2px;min-height:20vh;max-height:28vh"><img src="images/p9-antenna-ai.webp" style="width:100%;height:100%;object-fit:cover" alt="AI天线"/></div>
+<h3 class="h3" style="color:var(--c-fg-light)">异形天线</h3>
+<p class="lead" style="color:var(--c-fg-light-2);text-transform:none;font-weight:400">不规则 · 微小 · “丑”<br/>但性能更强</p>
+</div>
+</div>
+<div class="slide-foot"><span class="label" style="color:var(--c-fg-light-2);font-size:var(--sz-body);font-weight:500;letter-spacing:0;font-family:var(--f-body)">当机器接管认知，世界将充满“异形设计”——不为人类理解而存在，只为结果而优化。</span><span class="label" style="color:var(--c-fg-light-2)">09 / 16</span></div><div class="cz"></div>
+</section>
+
+<!-- S10 SPLIT dark - Story 3 top -->
+<section class="slide dark slide--split">
+<div class="slide-chrome"><span class="label muted" data-anim="fade-in" data-delay="0">STORY 03 / 新兴科学</span><span class="label muted" data-anim="fade-in" data-delay="0">10 / 16</span></div>
+<div class="slide-body">
+<div class="split-text" data-anim="fade-up" data-delay="1">
+<p class="label" style="color:var(--c-fg-2);letter-spacing:.12em">新兴科学</p>
+<h2 class="h2" style="color:var(--c-fg);text-transform:none;font-size:3.2vw;line-height:1.1">蒸汽机发明后 100 年，人类才搞懂它为什么能工作</h2>
+<p class="lead" style="color:var(--c-fg-2);text-transform:none;font-weight:400">早期工程师只是在“试错”——<br/>调参数、看结果、不知道为什么</p>
+</div>
+<div data-anim="scale-in" data-delay="2" style="display:flex;flex-direction:column;gap:var(--gap-sm)">
+<div style="overflow:hidden;display:flex;align-items:center;justify-content:center;border-radius:2px;height:100%"><img src="images/p10-piston.webp" style="width:100%;height:100%;object-fit:contain" alt="活塞截面"/></div>
+<p class="caption" style="color:var(--c-fg-3);font-family:var(--f-mono)">Engineering before Thermodynamics</p>
+</div>
+</div>
+<div class="slide-foot"><span class="label muted">Sequoia AI Ascent 2026</span><span class="label muted">10 / 16</span></div><div class="cz"></div>
+</section>
+
+<!-- S11 COMPARE light - Story 3 bottom -->
+<section class="slide light slide--compare">
+<div class="slide-chrome"><span class="label" style="color:var(--c-fg-light-2)" data-anim="fade-in" data-delay="0">STORY 03 / 新兴科学</span><span class="label" style="color:var(--c-fg-light-2)" data-anim="fade-in" data-delay="0">11 / 16</span></div>
+<div class="slide-body">
+<div class="compare-panel left" data-anim="fade-up" data-delay="1">
+<div class="compare-label" style="color:var(--c-fg-light-2)">旧范式</div>
+<div style="overflow:hidden;border-radius:2px;min-height:18vh;max-height:24vh"><img src="images/p11-piston.webp" style="width:100%;height:100%;object-fit:cover" alt="蒸汽机"/></div>
+<h3 class="h3" style="color:var(--c-fg-light)">蒸汽机</h3>
+<ul class="bullet-list"><li>试错 → 热力学</li><li>100 年后才有理论</li><li>但理论让一切加速</li></ul>
+</div>
+<div class="compare-panel right" data-anim="fade-up" data-delay="2">
+<div class="compare-label after" style="font-weight:700">新范式</div>
+<div style="overflow:hidden;border-radius:2px;min-height:18vh;max-height:24vh"><img src="images/p11-neural.webp" style="width:100%;height:100%;object-fit:cover" alt="神经网络"/></div>
+<h3 class="h3" style="color:var(--c-fg-light)">神经网络</h3>
+<ul class="bullet-list"><li>试错 → ???</li><li>我们还在“烧锅炉”</li><li>新科学即将诞生</li></ul>
+</div>
+</div>
+<div class="slide-foot"><span class="label" style="color:var(--c-fg-light-2);font-size:var(--sz-body);font-weight:500;letter-spacing:0;font-family:var(--f-body)">终有一天，会诞生 AI 领域的“热力学”——一套真正解释智能本质的基础科学。</span><span class="label" style="color:var(--c-fg-light-2)">11 / 16</span></div><div class="cz"></div>
+</section>
+
+<!-- S12 SPLIT dark - Story 4 top -->
+<section class="slide dark slide--split">
+<div class="slide-chrome"><span class="label muted" data-anim="fade-in" data-delay="0">STORY 04 / 非理性艺术</span><span class="label muted" data-anim="fade-in" data-delay="0">12 / 16</span></div>
+<div class="slide-body">
+<div class="split-text" data-anim="fade-up" data-delay="1" style="align-self:start;margin-top:calc(25vh + 25px)">
+<p class="label" style="color:var(--c-fg-2);letter-spacing:.12em">非理性艺术</p>
+<h2 class="h2" style="color:var(--c-fg);text-transform:none;font-size:3.2vw;line-height:1.1">从彩陶到山水画，人类一直在追求「精确再现现实」</h2>
+</div>
+<div data-anim="fade-up" data-delay="2" style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1vw;height:100%">
+<div style="overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--c-bg-alt);border-radius:2px;position:relative"><img src="images/p12-yangshao.webp" style="width:100%;height:100%;object-fit:cover;opacity:.85" alt="仰韶彩陶"/><span style="position:absolute;bottom:6px;left:8px;font-family:var(--f-mono);font-size:9px;color:var(--c-fg-3);background:rgba(28,28,28,.8);padding:2px 6px;border-radius:2px">仰韶彩陶 · 5000 BC</span></div>
+<div style="overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--c-bg-alt);border-radius:2px;position:relative"><img src="images/p12-terracotta.webp" style="width:100%;height:100%;object-fit:cover;opacity:.85" alt="兵马俑"/><span style="position:absolute;bottom:6px;left:8px;font-family:var(--f-mono);font-size:9px;color:var(--c-fg-3);background:rgba(28,28,28,.8);padding:2px 6px;border-radius:2px">秦兵马俑 · 210 BC</span></div>
+<div style="overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--c-bg-alt);border-radius:2px;position:relative"><img src="images/p12-qianli.webp" style="width:100%;height:100%;object-fit:cover;opacity:.85" alt="千里江山图"/><span style="position:absolute;bottom:6px;left:8px;font-family:var(--f-mono);font-size:9px;color:var(--c-fg-3);background:rgba(28,28,28,.8);padding:2px 6px;border-radius:2px">《千里江山图》· 1113</span></div>
+<div style="overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--c-bg-alt);border-radius:2px;position:relative"><img src="images/p12-qingming.webp" style="width:100%;height:100%;object-fit:cover;opacity:.85" alt="清明上河图"/><span style="position:absolute;bottom:6px;left:8px;font-family:var(--f-mono);font-size:9px;color:var(--c-fg-3);background:rgba(28,28,28,.8);padding:2px 6px;border-radius:2px">《清明上河图》· 1120</span></div>
+</div>
+</div>
+<div class="slide-foot"><span class="label muted">Sequoia AI Ascent 2026</span><span class="label muted">12 / 16</span></div><div class="cz"></div>
+</section>
+
+<!-- S13 STATEMENT light - Photography -->
+<section class="slide light slide--statement">
+<div style="height:100%;display:flex;flex-direction:column;justify-content:center;gap:var(--gap-lg)">
+<p class="label" style="color:var(--c-fg-light-2);letter-spacing:.12em" data-anim="fade-in" data-delay="0">STORY 04 / 非理性艺术</p>
+<h1 class="h1" style="max-width:85%;color:var(--c-fg-light)" data-anim="fade-up" data-delay="1">然后，摄影术来了。</h1>
+<p class="lead" style="color:var(--c-fg-light-2);text-transform:none;font-weight:400;max-width:70%" data-anim="fade-up" data-delay="2">“绘画已死”——机器可以完美复制现实了。</p>
+<p class="h3" style="color:var(--c-fg-light);margin-top:var(--gap-md)" data-anim="fade-up" data-delay="3">但人类的回应，不是放弃。</p>
+</div><div class="cz"></div>
+</section>
+
+<!-- S14 SPLIT dark - Story 4 bottom -->
+<section class="slide dark slide--split">
+<div class="slide-chrome"><span class="label muted" data-anim="fade-in" data-delay="0">STORY 04 / 非理性艺术</span><span class="label muted" data-anim="fade-in" data-delay="0">14 / 16</span></div>
+<div class="slide-body">
+<div class="split-text" data-anim="fade-up" data-delay="1">
+<p class="label" style="color:var(--c-fg-2);letter-spacing:.12em">人类的回应</p>
+<h2 class="h2" style="color:var(--c-fg);text-transform:none;font-size:3vw;line-height:1.1">人类转向了机器永远无法触及的维度：情感、灵魂、非理性</h2>
+<p class="lead" style="color:var(--c-fg-2);text-transform:none;font-weight:400;margin-top:var(--gap-sm)">每一次技术接管“理性”，<br/>人类就转向“非理性”。<br/>这不是威胁——这是解放。</p>
+</div>
+<div data-anim="fade-up" data-delay="2" style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1vw;height:100%">
+<div style="overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--c-bg-alt);border-radius:2px;position:relative"><img src="images/p14-monet.webp" style="width:100%;height:100%;object-fit:cover;opacity:.85" alt="日出印象"/><span style="position:absolute;bottom:6px;left:8px;font-family:var(--f-mono);font-size:9px;color:var(--c-fg-3);background:rgba(28,28,28,.8);padding:2px 6px;border-radius:2px">莫奈《日出·印象》1872</span></div>
+<div style="overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--c-bg-alt);border-radius:2px;position:relative"><img src="images/p14-vangogh-nowm.webp" style="width:100%;height:100%;object-fit:cover;opacity:.85" alt="星月夜"/><span style="position:absolute;bottom:6px;left:8px;font-family:var(--f-mono);font-size:9px;color:var(--c-fg-3);background:rgba(28,28,28,.8);padding:2px 6px;border-radius:2px">梵高《星月夜》1889</span></div>
+<div style="overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--c-bg-alt);border-radius:2px;position:relative"><img src="images/p14-qibaishi.webp" style="width:100%;height:100%;object-fit:cover;opacity:.85" alt="齐白石虾"/><span style="position:absolute;bottom:6px;left:8px;font-family:var(--f-mono);font-size:9px;color:var(--c-fg-3);background:rgba(28,28,28,.8);padding:2px 6px;border-radius:2px">齐白石《虾》1940s</span></div>
+<div style="overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--c-bg-alt);border-radius:2px;position:relative"><img src="images/p14-picasso-nowm.webp" style="width:100%;height:100%;object-fit:cover;opacity:.85" alt="老吉他手"/><span style="position:absolute;bottom:6px;left:8px;font-family:var(--f-mono);font-size:9px;color:var(--c-fg-3);background:rgba(28,28,28,.8);padding:2px 6px;border-radius:2px">毕加索《老吉他手》1904</span></div>
+</div>
+</div>
+<div class="slide-foot"><span class="label muted">Sequoia AI Ascent 2026</span><span class="label muted">14 / 16</span></div><div class="cz"></div>
+</section>
+
+<!-- S15 QUOTE dark - Conclusion -->
+<section class="slide dark slide--quote">
+<div style="display:flex;flex-direction:column;justify-content:center;height:100%;gap:var(--gap-lg)">
+<p class="label" style="color:var(--c-fg-2);letter-spacing:.16em" data-anim="fade-in" data-delay="0">PROTAGORAS · 450 BC</p>
+<p class="quote-text" style="color:var(--c-fg);font-size:4.5vw;text-transform:none;font-style:italic;max-width:75%" data-anim="fade-up" data-delay="1">"Man is the measure of all things"</p>
+<p class="quote-text" style="color:var(--c-fg-2);font-size:4vw;text-transform:none;font-style:italic;max-width:75%" data-anim="fade-up" data-delay="1">人是万物的尺度</p>
+<div data-anim="fade-up" data-delay="2" style="max-width:70%">
+<p class="lead" style="color:var(--c-fg-2);text-transform:none;font-weight:400;margin-bottom:var(--gap-md)">AI can do the work.<br/>Only the human connection can give you a reason to care.</p>
+<p class="lead" style="color:var(--c-fg);text-transform:none;font-weight:500">AI 能完成工作。<br/>但只有人与人的连接，才能给你一个在乎的理由。</p>
+</div>
+</div><div class="cz"></div>
+</section>
+
+<!-- S16 END light -->
+<section class="slide light slide--end">
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:var(--gap-lg)">
+<h1 class="h1" style="max-width:80%;color:var(--c-fg-light);font-size:6vw;line-height:.95" data-anim="fade-up" data-delay="0">我们正处在认知革命的 1800 年</h1>
+<div data-anim="fade-up" data-delay="2" style="max-width:70%">
+<p class="lead" style="color:var(--c-fg-light-2);text-transform:none;font-weight:400;margin-bottom:var(--gap-sm)">问题不是 AI 能不能取代你</p>
+<p class="h3" style="color:var(--c-fg-light)">问题是——当它取代了那些工作后，你要去创造什么？</p>
+</div>
+</div>
+<div class="cover-footer" data-anim="fade-in" data-delay="4">
+<span class="cover-footer-col" style="color:var(--c-fg-light-2)">Sequoia AI Ascent 2026<br/>Konstantin Buhler</span>
+<span class="cover-footer-col" style="text-align:center;color:var(--c-fg-light-2)">认知革命：AI 时代的四个预言</span>
+<span class="cover-footer-col" style="color:var(--c-fg-light-2)">THANK YOU</span>
+</div><div class="cz"></div>
+</section>
+
+</div><!-- /deck -->
+
+<script src="runtime-compat.js"></script>
+<script src="runtime.js"></script>
+</body>
+</html>
